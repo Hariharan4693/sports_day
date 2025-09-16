@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Day — Inauguration Greeting</title>
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --bg2:#0ea5a4; /* teal */
+      --accent:#ffdd57; /* gold */
+      --card:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+      --radius:18px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(135deg,var(--bg1), #06202a 50%, var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:40px;color:#e6eef6;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    }
+
+    .card{
+      width:min(880px,96%);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:36px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+      position:relative;overflow:hidden;
+    }
+
+    /* decorative circles */
+    .card::before, .card::after{
+      content:"";position:absolute;border-radius:50%;opacity:0.12;pointer-events:none;
+    }
+    .card::before{width:300px;height:300px;right:-80px;top:-80px;background:radial-gradient(circle,#ffffff,transparent)}
+    .card::after{width:240px;height:240px;left:-60px;bottom:-60px;background:radial-gradient(circle,#ffffff,transparent)}
+
+    .title{
+      display:flex;align-items:center;gap:18px;
+    }
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ff7a59);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07202a;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,0.45);
+      transform:rotate(-10deg);
+    }
+
+    h1{font-size:34px;margin:0;letter-spacing:0.2px}
+    .subtitle{margin-top:6px;color:rgba(230,238,246,0.8)}
+
+    .meta{margin-top:18px;display:flex;gap:16px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px}
+
+    .message{
+      margin-top:22px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      font-size:18px;line-height:1.5;color:#f2fbff
+    }
+
+    .actions{margin-top:22px;display:flex;gap:14px;align-items:center}
+    .btn{background:var(--accent);color:#07202a;padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,221,87,0.18)}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,221,87,0.12)}
+
+    /* simple bounce animation for the medal icon */
+    .medal{display:inline-block;margin-left:8px;vertical-align:middle;animation:float 2.2s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* Responsive */
+    @media (max-width:520px){
+      h1{font-size:22px}
+      .logo{width:56px;height:56px;font-size:20px}
+    }
+
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="greetingTitle">
+    <div class="title">
+      <div class="logo">SD</div>
+      <div>
+        <h1 id="greetingTitle">Sports Day — Inauguration</h1>
+        <div class="subtitle">Welcome all athletes, guests, and supporters</div>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="chip">Date: <strong style="margin-left:8px">September 15, 2025</strong></div>
+      <div class="chip">Venue: School Ground</div>
+      <div class="chip">Chief Guest: Principal / Special Guest</div>
+    </div>
+
+    <div class="message">
+      Dear Students, Parents, and Esteemed Guests —<br>
+      <strong>It is with great joy we officially inaugurate our Sports Day.</strong> Today we celebrate courage, teamwork, fair play, and the spirit of healthy competition. May every participant give their best and every supporter cheer loud and proud. Let the games begin! <span class="medal">🏅</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn ghost" onclick="shareGreeting()">Copy Greeting</button>
+    </div>
+  </main>
+
+  <script>
+    function shareGreeting(){
+      const txt = `Sports Day — Inauguration\n\nIt is with great joy we officially inaugurate our Sports Day.
+       Today we celebrate courage, teamwork and fair play. Let the games begin!`;
+      navigator.clipboard?.writeText(txt).then(()=>alert('Greeting copied to clipboard!'), ()=>alert('Copy failed — select text and copy manually.'))
+    }
+  </script>
+</body>
+</html>
